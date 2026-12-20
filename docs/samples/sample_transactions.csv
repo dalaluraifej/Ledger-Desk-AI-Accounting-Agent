@@ -1,0 +1,7 @@
+date,description,amount,kind
+2026-12-20,Owner contributed cash to the business,100000,capital
+2026-12-20,Purchased inventory on credit,35000,credit_inventory
+2026-12-20,Sold goods to a customer on credit,15000,credit_sale
+2026-12-20,Received cash from a customer for an outstanding invoice,15000,collect_receivable
+2026-12-20,Paid office rent in cash,4000,rent
+2026-12-20,"Purchased equipment for SAR 50000, paid 20000 in cash and owed the remaining 30000",50000,

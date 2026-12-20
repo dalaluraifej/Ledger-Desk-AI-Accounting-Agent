@@ -134,6 +134,16 @@ def trial(entries):
         for l in validate(entry["lines"]):
             balances[l["account"]]+=Decimal(l["debit"])-Decimal(l["credit"])
     return [{"account":k,"name":ACCOUNTS[k],"debit":str(max(v,Decimal(0))),"credit":str(max(-v,Decimal(0)))} for k,v in sorted(balances.items()) if v]
+DOCS=Path(__file__).resolve().with_name("docs")
+STATIC_TYPES={".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".csv":"text/csv; charset=utf-8",".woff2":"font/woff2"}
+def static_file(path):
+    """Serve the shared interface files from docs/assets and docs/samples only.
+    Names are restricted to plain file names, so no path can leave those folders."""
+    m=re.fullmatch(r"/(assets|assets/fonts|samples)/([A-Za-z0-9_-]+\.(?:js|css|svg|csv|woff2))",path.split("?")[0])
+    if not m: return None
+    f=DOCS/m.group(1)/m.group(2)
+    if not f.is_file(): return None
+    return f,STATIC_TYPES[f.suffix]
 class Handler(BaseHTTPRequestHandler):
     def send_json(self,obj,status=200):
         b=json.dumps(obj,ensure_ascii=False,default=str).encode()
@@ -146,6 +156,10 @@ class Handler(BaseHTTPRequestHandler):
             b=Path(__file__).with_name("sample_transactions.csv").read_bytes()
             self.send_response(200);self.send_header("Content-Type","text/csv; charset=utf-8");self.send_header("Content-Disposition","attachment; filename=sample_transactions.csv");self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)
         elif self.path=="/config": self.send_json({"accounts":ACCOUNTS,"rules":{k:v[2] for k,v in RULES.items()},"ai":local_ai_ready(), "model":OLLAMA_MODEL})
+        elif static_file(self.path):
+            f,ctype=static_file(self.path)
+            b=f.read_bytes()
+            self.send_response(200);self.send_header("Content-Type",ctype);self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-cache");self.end_headers();self.wfile.write(b)
         else: self.send_json({"error":"Not found"},404)
     def do_POST(self):
         try:
