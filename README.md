@@ -82,3 +82,13 @@ This is an educational prototype, not an ERP or an IFRS-compliant production acc
 ## Skills demonstrated
 
 Double-entry bookkeeping · Financial statement preparation · Accounting controls · AI-assisted workflow design · Python-based automation · Excel reporting · Testing and reconciliation
+## Application Screenshots
+
+### Dashboard
+![Dashboard](Dashboard.png)
+
+### AI Journal Entry
+![AI Journal Entry](AI_Journal_Entry.png)
+
+### Financial Reports
+![Financial Reports](Financial_Reports.png)
