@@ -1,0 +1,9 @@
+date,description,amount,kind
+2026-12-20,Owner contributed cash to business,100000,capital
+2026-12-20,Purchased inventory on credit,35000,credit_inventory
+2026-12-20,Sold goods on credit,15000,credit_sale
+2026-12-20,Recognized cost of goods sold (illustrative cost),9000,cogs
+2026-12-20,Received payment on customer balance,15000,collect_receivable
+2026-12-20,Paid office rent cash,4000,rent
+2026-12-20,Bought equipment for cash,20000,equipment
+2026-12-20,Recorded depreciation (illustrative amount),1000,depreciation
